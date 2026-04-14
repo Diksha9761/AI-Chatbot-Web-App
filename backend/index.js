@@ -11,8 +11,9 @@ dotenv.config()
 const port =process.env.PORT || 3000
 
 //middleware
-app.use(express.json());
-app.use(cors())
+app.get("/", (req, res) => {
+  res.send("Backend is running 🚀");
+});
 
 //Database connection code
 mongoose.connect(process.env.MONGO_URI)
